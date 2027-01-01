@@ -53,3 +53,4 @@ After regenerating keys (`./scripts/setup.sh --force`), restart with `docker com
 - pysaml2: https://pysaml2.readthedocs.io/
 - Flask: https://flask.palletsprojects.com/
 - OASIS SAML 2.0 Core, Bindings, Profiles and Metadata specifications
+- Code help from Claude
