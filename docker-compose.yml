@@ -1,0 +1,11 @@
+services:
+  idp:
+    build: {context: ., args: {APP: idp}}
+    environment: {PUBLIC_HOST: idp.example.com, DATA_DIR: /data}
+    ports: ["127.0.0.2:443:8443", "127.0.0.2:80:8080"]
+    volumes: ["./runtime/idp:/data"]
+  sp:
+    build: {context: ., args: {APP: sp}}
+    environment: {PUBLIC_HOST: sp.example.com, DATA_DIR: /data}
+    ports: ["127.0.0.3:443:8443", "127.0.0.3:80:8080"]
+    volumes: ["./runtime/sp:/data"]
