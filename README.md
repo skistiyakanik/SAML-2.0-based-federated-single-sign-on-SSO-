@@ -4,10 +4,10 @@ IdP `https://idp.example.com` and SP `https://sp.example.com` (Flask + pysaml2),
 signed AuthnRequests, signed and AES-256-GCM encrypted assertions, and two protected services.
 
 ## Requirements
-Ubuntu 24.04 (or 22.04) with Docker Engine and the Compose plugin, plus `openssl` and `python3-requests`.
+Tested on Kali Linux with Docker and Docker Compose, plus `openssl` and `python3-requests`.
 Ports 80 and 443 must be free on 127.0.0.2 and 127.0.0.3.
 
-    sudo apt install docker.io docker-compose-v2 openssl python3-requests
+    sudo apt install docker.io docker-compose openssl python3-requests
     sudo usermod -aG docker $USER      # then log out and in again
 
 ## Setup and run
@@ -18,6 +18,7 @@ Ports 80 and 443 must be free on 127.0.0.2 and 127.0.0.3.
 
 2. Generate keys, users and metadata, and exchange the metadata:
 
+       chmod +x scripts/*.sh
        ./scripts/setup.sh
 
 3. Start: `docker compose up`
@@ -26,6 +27,13 @@ Ports 80 and 443 must be free on 127.0.0.2 and 127.0.0.3.
    Chrome: chrome://settings/certificates > Authorities > Import.
 5. Open https://sp.example.com/service1, sign in, then open https://sp.example.com/service2.
 
+Test accounts (demo only):
+
+| Username | Password | Role |
+|---|---|---|
+| `istiyak` | `Anik@12345` | student |
+| `nisha` | `Nisha@12345` | student |
+| `sadek` | `Sadek@12345` | faculty |
 
 ## Automated tests
 With the servers running: `python3 scripts/test_flow.py`
@@ -53,4 +61,4 @@ After regenerating keys (`./scripts/setup.sh --force`), restart with `docker com
 - pysaml2: https://pysaml2.readthedocs.io/
 - Flask: https://flask.palletsprojects.com/
 - OASIS SAML 2.0 Core, Bindings, Profiles and Metadata specifications
-- Code help from Claude
+- Code help from Claude (Anthropic).
